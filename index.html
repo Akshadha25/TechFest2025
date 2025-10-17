@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFest 2025 - College Technical Festival</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-date {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 1rem auto;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-title {
+            font-size: 1.5rem;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-time {
+            color: #666;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .event-description {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+        }
+
+        .schedule-section {
+            background: #f8f9fa;
+            padding: 4rem 0;
+        }
+
+        .schedule-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .schedule-day {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .day-title {
+            font-size: 1.8rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .schedule-item {
+            display: flex;
+            gap: 2rem;
+            padding: 1rem;
+            border-left: 3px solid #667eea;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .schedule-time {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 100px;
+        }
+
+        .schedule-details h4 {
+            color: #1e3c72;
+            margin-bottom: 0.3rem;
+        }
+
+        .schedule-details p {
+            color: #666;
+        }
+
+        .speakers-section {
+            padding: 4rem 0;
+        }
+
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .speaker-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .speaker-card:hover {
+            transform: scale(1.05);
+        }
+
+        .speaker-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .speaker-name {
+            font-size: 1.3rem;
+            color: #1e3c72;
+            margin-bottom: 0.3rem;
+        }
+
+        .speaker-title {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .speaker-company {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ffd700;
+        }
+
+        .contact-info {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info p {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎓 TechFest 2025</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#speakers">Speakers</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>TechFest 2025</h1>
+            <div class="hero-date">📅 March 15-17, 2025</div>
+            <p>Join us for three days of innovation, technology, and creativity at our annual technical festival</p>
+        </div>
+    </section>
+
+    <div class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>25+</h3>
+                <p>Technical Events</p>
+            </div>
+            <div class="stat-item">
+                <h3>2000+</h3>
+                <p>Participants</p>
+            </div>
+            <div class="stat-item">
+                <h3>₹5L+</h3>
+                <p>Prize Money</p>
+            </div>
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>Industry Experts</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section id="events">
+            <h2 class="section-title">Featured Events</h2>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-image">💻</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Hackathon</h3>
+                        <div class="event-time">📅 March 15 | ⏰ 9:00 AM - 9:00 PM</div>
+                        <p class="event-description">
+                            24-hour coding marathon where teams build innovative solutions to real-world problems. 
+                            Win exciting prizes and internship opportunities!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">🤖</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Robotics Competition</h3>
+                        <div class="event-time">📅 March 16 | ⏰ 10:00 AM - 4:00 PM</div>
+                        <p class="event-description">
+                            Design and build autonomous robots to complete challenging tasks. 
+                            Showcase your engineering and programming skills!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">🎮</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Gaming Tournament</h3>
+                        <div class="event-time">📅 March 15-17 | ⏰ 2:00 PM - 8:00 PM</div>
+                        <p class="event-description">
+                            Compete in various gaming championships including BGMI, Valorant, and FIFA. 
+                            Battle for glory and amazing prizes!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">🎨</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Web Design Contest</h3>
+                        <div class="event-time">📅 March 16 | ⏰ 11:00 AM - 3:00 PM</div>
+                        <p class="event-description">
+                            Create stunning and responsive websites within the time limit. 
+                            Judges will evaluate creativity, functionality, and design aesthetics.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">🔐</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Capture The Flag (CTF)</h3>
+                        <div class="event-time">📅 March 17 | ⏰ 10:00 AM - 5:00 PM</div>
+                        <p class="event-description">
+                            Test your cybersecurity skills in this intense competition. 
+                            Solve security challenges, find vulnerabilities, and capture flags!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">🎤</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Tech Talk Series</h3>
+                        <div class="event-time">📅 March 15-17 | ⏰ Various Times</div>
+                        <p class="event-description">
+                            Attend inspiring talks by industry leaders on AI, blockchain, cloud computing, 
+                            and emerging technologies. Network with professionals!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="schedule-section" id="schedule">
+        <div class="schedule-container">
+            <h2 class="section-title">Event Schedule</h2>
+
+            <div class="schedule-day">
+                <h3 class="day-title">Day 1 - March 15, 2025</h3>
+                <div class="schedule-item">
+                    <div class="schedule-time">9:00 AM</div>
+                    <div class="schedule-details">
+                        <h4>Inauguration Ceremony</h4>
+                        <p>Welcome address and lamp lighting by Chief Guest</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">10:00 AM</div>
+                    <div class="schedule-details">
+                        <h4>Hackathon Begins</h4>
+                        <p>24-hour coding marathon kicks off</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">2:00 PM</div>
+                    <div class="schedule-details">
+                        <h4>Tech Talk: Future of AI</h4>
+                        <p>By Dr. Rajesh Kumar, Google India</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">4:00 PM</div>
+                    <div class="schedule-details">
+                        <h4>Gaming Tournament - Round 1</h4>
+                        <p>BGMI and Valorant qualifiers</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="schedule-day">
+                <h3 class="day-title">Day 2 - March 16, 2025</h3>
+                <div class="schedule-item">
+                    <div class="schedule-time">10:00 AM</div>
+                    <div class="schedule-details">
+                        <h4>Robotics Competition</h4>
+                        <p>Autonomous robot challenges begin</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">11:00 AM</div>
+                    <div class="schedule-details">
+                        <h4>Web Design Contest</h4>
+                        <p>4-hour design sprint competition</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">3:00 PM</div>
+                    <div class="schedule-details">
+                        <h4>Tech Talk: Blockchain Revolution</h4>
+                        <p>By Priya Sharma, Microsoft Azure</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">6:00 PM</div>
+                    <div class="schedule-details">
+                        <h4>Cultural Night</h4>
+                        <p>Music, dance performances and networking</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="schedule-day">
+                <h3 class="day-title">Day 3 - March 17, 2025</h3>
+                <div class="schedule-item">
+                    <div class="schedule-time">10:00 AM</div>
+                    <div class="schedule-details">
+                        <h4>CTF Competition</h4>
+                        <p>Cybersecurity challenges and flag hunting</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">2:00 PM</div>
+                    <div class="schedule-details">
+                        <h4>Gaming Finals</h4>
+                        <p>Championship rounds for all games</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">5:00 PM</div>
+                    <div class="schedule-details">
+                        <h4>Prize Distribution & Closing</h4>
+                        <p>Award ceremony and vote of thanks</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="speakers-section" id="speakers">
+            <h2 class="section-title">Guest Speakers</h2>
+            <div class="speakers-grid">
+                <div class="speaker-card">
+                    <div class="speaker-avatar">👨‍💼</div>
+                    <h3 class="speaker-name">Dr. Rajesh Kumar</h3>
+                    <p class="speaker-title">Senior AI Researcher</p>
+                    <p class="speaker-company">Google India</p>
+                </div>
+
+                <div class="speaker-card">
+                    <div class="speaker-avatar">👩‍💼</div>
+                    <h3 class="speaker-name">Priya Sharma</h3>
+                    <p class="speaker-title">Cloud Solutions Architect</p>
+                    <p class="speaker-company">Microsoft Azure</p>
+                </div>
+
+                <div class="speaker-card">
+                    <div class="speaker-avatar">👨‍💻</div>
+                    <h3 class="speaker-name">Amit Verma</h3>
+                    <p class="speaker-title">Blockchain Developer</p>
+                    <p class="speaker-company">IBM India</p>
+                </div>
+
+                <div class="speaker-card">
+                    <div class="speaker-avatar">👩‍💻</div>
+                    <h3 class="speaker-name">Sneha Patel</h3>
+                    <p class="speaker-title">Cybersecurity Expert</p>
+                    <p class="speaker-company">Accenture</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <p>📧 Email: techfest@college.edu</p>
+                <p>📱 Phone: +91 98765 43210</p>
+                <p>📍 Location: College Main Auditorium</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+
+            <p style="margin-top: 2rem;">&copy; 2025 TechFest. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
